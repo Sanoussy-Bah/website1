@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'histoire de ta Sneakers</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-image: url('image/image2.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+      margin-bottom: 20px;
+      display: inline-block;
+      font-size: 1.2rem;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .sneakers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 1200px;
+      margin-top: 20px;
+    }
+
+    .sneaker-card {
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 15px;
+      padding: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .sneaker-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .sneaker-card p {
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    .sneaker-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 100;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .overlay-content {
+      background: rgba(255,255,255,0.95);
+      color: #000;
+      padding: 20px 30px;
+      border-radius: 15px;
+      max-width: 500px;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .overlay-content h2 {
+      margin-top: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      font-weight: bold;
+      color: #333;
+    }
+
+    p.bottom-text {
+      margin-top: 40px;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>L'histoire de ta Sneakers</h1>
+  <a href="index.html">⬅ Retour</a>
+  <p> clique sur un modèle </p>
+
+  <section class="sneakers-grid">
+    <div class="sneaker-card" data-title="Nike Air Jordan" data-text="Sortie en 1985, la Air Jordan 1 est née de la collaboration entre Nike et Michael Jordan. Elle est devenue un symbole du basket et de la culture street.">
+      <img src="image/snk1.jpg" alt="Sneaker 1">
+      <p>Nike Air Jordan</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Adidas Yeezy" data-text="Fruit de la collaboration entre Adidas et Kanye West, la Yeezy a marqué la mode urbaine avec son design futuriste et sa rareté.">
+      <img src="image/snk2.jpg" alt="Sneaker 2">
+      <p>Adidas Yeezy</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Puma RS-X" data-text="La Puma RS-X réinvente les baskets rétro des années 80 avec un look moderne et un confort exceptionnel.">
+      <img src="image/snk3.jpg" alt="Sneaker 3">
+      <p>Puma RS-X</p>
+    </div>
+
+    <div class="sneaker-card" data-title="New Balance 550" data-text="Relancée en 2020, la New Balance 550 est devenue un incontournable du streetwear grâce à son design vintage.">
+      <img src="image/snk4.jpg" alt="Sneaker 4">
+      <p>New Balance 550</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Nike Dunk Low" data-text="Conçue pour le basket en 1985, la Dunk Low est devenue un classique du skate et de la mode.">
+      <img src="image/snk5.jpg" alt="Sneaker 5">
+      <p>Nike Dunk Low</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Jordan 4 Retro" data-text="La Air Jordan 4, lancée en 1989, est célèbre pour ses détails techniques et son design emblématique.">
+      <img src="image/snk6.jpg" alt="Sneaker 6">
+      <p>Jordan 4 Retro</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Jordan 3 Black Cat" data-text="La Jordan 3 Black Cat, sortie en 2007, se distingue par son look entièrement noir et son style agressif.">
+      <img src="image/snk7.jpeg" alt="Sneaker 7">
+      <p>Jordan 3 Black Cat</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Yeezy 700v3" data-text="Sortie en 2019, la Yeezy 700v3 est un modèle audacieux avec une cage lumineuse et une forme innovante.">
+      <img src="image/snk8.jpeg" alt="Sneaker 8">
+      <p>Yeezy 700v3</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Dior B22" data-text="La Dior B22 combine luxe et sport avec une silhouette imposante et des matériaux haut de gamme.">
+      <img src="image/snk9.jpeg" alt="Sneaker 9">
+      <p>Dior B22</p>
+    </div>
+
+    <div class="sneaker-card" data-title="Air Force One" data-text="Créée en 1982, la Air Force 1 est l’une des sneakers les plus emblématiques de Nike, symbole de la culture hip-hop.">
+      <img src="image/snk10.jpeg" alt="Sneaker 10">
+      <p>Air Force One</p>
+    </div>
+  </section>
+  <div class="overlay" id="overlay">
+    <div class="overlay-content">
+      <span class="close-btn" id="closeBtn">&times;</span>
+      <h2 id="overlayTitle"></h2>
+      <p id="overlayText"></p>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const overlayTitle = document.getElementById('overlayTitle');
+    const overlayText = document.getElementById('overlayText');
+    const closeBtn = document.getElementById('closeBtn');
+
+    document.querySelectorAll('.sneaker-card').forEach(card => {
+      card.addEventListener('click', () => {
+        overlayTitle.textContent = card.dataset.title;
+        overlayText.textContent = card.dataset.text;
+        overlay.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      overlay.classList.remove('active');
+    });
+
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) overlay.classList.remove('active');
+    });
+  </script>
+<section class="newsletter">
+  <h2>Reçois les actus de tes sneakers préférées !</h2>
+  <p>Entre tes coordonnées et reste informé des dernières sorties.</p>
+  <button id="startBtn">Start</button>
+
+  <form id="signupForm">
+    <label for="email">Email :</label>
+    <input type="email" id="email" placeholder="exemple@email.com" required>
+
+    <label for="phone">Numéro de téléphone :</label>
+    <input type="tel" id="phone" placeholder="06 00 00 00 00">
+
+    <label for="favorite">Sneakers préférée :</label>
+    <input type="text" id="favorite" placeholder="Nike Air Jordan...">
+
+    <button type="submit">Envoyer</button>
+  </form>
+</section>
+
+<style>
+.newsletter {
+  margin-top: 100px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 60px 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.newsletter h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+
+.newsletter p {
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+#startBtn {
+  background: #6a5acd;
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s;
+}
+
+#startBtn:hover {
+  transform: scale(1.1);
+  background: #7b68ee;
+}
+
+#signupForm {
+  display: none;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+#signupForm input {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  width: 250px;
+  text-align: center;
+}
+
+#signupForm button {
+  margin-top: 10px;
+  background: #32cd32;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+#signupForm button:hover {
+  background: #3ee13e;
+}
+</style>
+
+<script>
+  const startBtn = document.getElementById("startBtn");
+  const form = document.getElementById("signupForm");
+
+  startBtn.addEventListener("click", () => {
+    startBtn.style.display = "none";
+    form.style.display = "flex";
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert("Merci ! Tes infos ont bien été envoyées 👟");
+    form.reset();
+  });
+</script>
+</body>
+</html>

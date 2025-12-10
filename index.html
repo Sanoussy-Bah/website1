@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passion Sneakers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="overlay">
+    <h1>Passion Sneakers</h1>
+    <p>Découvre l'histoire des modèles les plus iconiques 🔥</p>
+    <button id="explore-btn">Explorer</button>
+  </div>
+
+  <script>
+    document.getElementById('explore-btn').addEventListener('click', () => {
+      document.body.classList.add('transition');
+      setTimeout(() => {
+        window.location.href = 'explore.html';
+      }, 800); 
+    });
+  </script>
+</body>
+</html>
